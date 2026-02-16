@@ -1,0 +1,22 @@
+services:
+  - type: web
+    name: ihis-mvp
+    runtime: docker
+    plan: starter
+    region: oregon
+    healthCheckPath: /health
+    dockerContext: .
+    dockerfilePath: ./Dockerfile
+    disk:
+      name: ihis-data
+      mountPath: /var/data
+      sizeGB: 1
+    envVars:
+      - key: JWT_SECRET
+        generateValue: true
+      - key: DB_PATH
+        value: /var/data/ihis.db
+      - key: HOST
+        value: 0.0.0.0
+      - key: PORT
+        value: 10000

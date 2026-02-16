@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>IHIS Pilot Console</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/ui/styles.css" />
+    <script src="/ui/app.js" defer></script>
+  </head>
+  <body>
+    <div class="aurora aurora-a" aria-hidden="true"></div>
+    <div class="aurora aurora-b" aria-hidden="true"></div>
+
+    <main class="shell">
+      <section class="system-title-wrap">
+        <h1 class="system-title">INTEROPERABLE HEALTH INFORMATION SYSTEM</h1>
+      </section>
+
+      <header class="topbar glass">
+        <div class="brand">
+          <span class="brand-dot" aria-hidden="true"></span>
+          <div>
+            <p class="brand-kicker">IHIS</p>
+            <h1>Pilot Console</h1>
+          </div>
+        </div>
+        <div class="topbar-actions">
+          <a class="link-chip" href="/health" target="_blank" rel="noreferrer">API Health</a>
+          <a class="link-chip muted" href="/" target="_blank" rel="noreferrer">Service Root</a>
+        </div>
+      </header>
+
+      <section class="hero glass">
+        <div class="hero-copy">
+          <p class="overline">Interoperable Health Information System</p>
+          <h2>IHIS connects patient health records across facilities for safer, faster, continuous care.</h2>
+          <p class="hero-sub">
+            It addresses fragmented records, repeated tests, delayed referrals, and poor continuity of care.
+            The solution combines shared timelines, standards-based exchange, and patient-controlled consent
+            so clinicians and patients can access the right information at the right time.
+          </p>
+        </div>
+        <div class="hero-stats">
+          <article>
+            <p>Scope</p>
+            <strong>Patient + Consent</strong>
+          </article>
+          <article>
+            <p>Pain Points</p>
+            <strong>Silos, Duplicates, Delays</strong>
+          </article>
+          <article>
+            <p>Solution</p>
+            <strong>Shared Record + Consent Control</strong>
+          </article>
+        </div>
+      </section>
+
+      <section class="panel glass">
+        <div class="panel-head">
+          <h3>Login</h3>
+          <p>Use seeded credentials for the demo environment.</p>
+        </div>
+
+        <div class="quick-logins">
+          <button type="button" class="seed-btn" data-email="admin@ihis.ng" data-password="Admin123!">
+            Use Admin
+          </button>
+          <button
+            type="button"
+            class="seed-btn"
+            data-email="clinician@ihis.ng"
+            data-password="Clinician123!"
+          >
+            Use Clinician
+          </button>
+          <button
+            type="button"
+            class="seed-btn"
+            data-email="patient.ada@ihis.ng"
+            data-password="Patient123!"
+          >
+            Use Patient
+          </button>
+        </div>
+
+        <form id="login-form" class="form-grid">
+          <label>
+            Email
+            <input id="email" type="email" required placeholder="name@example.com" />
+          </label>
+          <label>
+            Password
+            <input id="password" type="password" required placeholder="********" />
+          </label>
+          <button id="login-btn" type="submit">Sign In</button>
+        </form>
+      </section>
+
+      <section class="panel glass hidden" id="session-card">
+        <div class="panel-head">
+          <h3>Session</h3>
+          <button id="logout-btn" type="button" class="secondary">Logout</button>
+        </div>
+
+        <dl class="session-grid">
+          <div>
+            <dt>User ID</dt>
+            <dd id="session-user-id">-</dd>
+          </div>
+          <div>
+            <dt>Email</dt>
+            <dd id="session-email">-</dd>
+          </div>
+          <div>
+            <dt>Role</dt>
+            <dd id="session-role">-</dd>
+          </div>
+          <div>
+            <dt>Patient ID</dt>
+            <dd id="session-patient-id">-</dd>
+          </div>
+        </dl>
+      </section>
+
+      <div class="workspace hidden" id="workspace">
+        <section class="panel glass">
+          <div class="panel-head">
+            <h3>Patient Timeline</h3>
+            <p>Load unified records for one patient ID.</p>
+          </div>
+
+          <form id="timeline-form" class="form-grid">
+            <label>
+              Patient ID
+              <input id="timeline-patient-id" type="text" value="pat-0001" required />
+            </label>
+            <button type="submit">Load Timeline</button>
+          </form>
+
+          <div id="timeline-results" class="results"></div>
+        </section>
+
+        <section class="panel glass" id="consent-card">
+          <div class="panel-head">
+            <h3>Consent Management</h3>
+            <p>Patient or Admin can grant/revoke clinician access.</p>
+          </div>
+
+          <form id="consent-form" class="form-grid">
+            <label>
+              Patient ID
+              <input id="consent-patient-id" type="text" value="pat-0001" required />
+            </label>
+            <label>
+              Clinician User ID
+              <input id="consent-clinician-id" type="text" value="user-clinician-001" required />
+            </label>
+            <label>
+              Purpose
+              <input id="consent-purpose" type="text" value="treatment" required />
+            </label>
+            <div class="action-row">
+              <button id="grant-btn" type="button">Grant Consent</button>
+              <button id="revoke-btn" type="button" class="danger">Revoke Consent</button>
+            </div>
+          </form>
+
+          <button id="list-consents-btn" type="button" class="secondary">List Patient Consents</button>
+          <div id="consent-results" class="results"></div>
+        </section>
+      </div>
+
+      <section class="panel glass">
+        <div class="panel-head">
+          <h3>Activity Log</h3>
+          <p>Live client actions and API feedback.</p>
+        </div>
+        <pre id="status-log">Ready.</pre>
+      </section>
+    </main>
+  </body>
+</html>

@@ -1,0 +1,11 @@
+node_modules
+apps/web/node_modules
+dist
+apps/web/dist
+data
+.git
+.gitignore
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
